@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ujwal Learning Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        .features-section {
+            background: #ffffff;
+            padding: 60px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .feature-card {
+            box-shadow: none;
+            border: 1px solid #eeeeee;
+        }
+        .site-footer {
+            background: #333333;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+        .footer-tagline {
+            margin: 10px 0;
+            color: #bbbbbb;
+        }
+        .footer-copyright {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #888888;
+        }
+        /* Resets the logout button to match anchor tags if needed */
+        #nav-logout {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <div class="logo-container">
+            <a href="index.html" class="logo" aria-label="Ujwal LMS Home">
+                <img src="logo.jpeg" alt="Ujwal LMS Logo">
+            </a>
+        </div>
+
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="course.html">Courses</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="auth-buttons" id="auth-buttons">
+            <a href="login.html" class="btn-outline" id="nav-login">Login</a>
+            <a href="register.html" class="btn-primary" id="nav-register">Register</a>
+            
+            <a href="dashboard.html" class="btn-outline" id="nav-dashboard" style="display: none;">Dashboard</a>
+            <button onclick="logout()" class="btn-primary" id="nav-logout" style="display: none;">Logout</button>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            ☰
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <h1>Upgrade Your Learning Journey</h1>
+            <p>Manage courses, track progress, and enhance your learning experience with Ujwal LMS.</p>
+        </div>
+    </section>
+
+    <section id="courses" class="courses container">
+        <h2>Available Courses</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>Python Programming</h3>
+                <p>Learn fundamentals with hands-on practice. Perfect for absolute beginners.</p>
+                <br>
+                <button onclick="enrollCourse('Python Programming')" class="btn-primary">Enroll Now</button>
+            </div>
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>Build modern responsive websites and apps using HTML, CSS, and JS.</p>
+                <br>
+                <button onclick="enrollCourse('Web Development')" class="btn-primary">Enroll Now</button>
+            </div>
+
+            <div class="card">
+                <h3>Data Science</h3>
+                <p>Master data analysis and machine learning using real-world datasets.</p>
+                <br>
+                <button onclick="enrollCourse('Data Science')" class="btn-primary">Enroll Now</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="courses container features-section">
+        <h2>Why Choose Ujwal LMS?</h2>
+        <div class="card-container">
+            <div class="card feature-card">
+                <h3>👨‍🏫 Expert Instructors</h3>
+                <p>Learn from industry professionals with years of real-world experience.</p>
+            </div>
+            <div class="card feature-card">
+                <h3>⏱️ Flexible Learning</h3>
+                <p>Study at your own pace, anytime, anywhere, on any device.</p>
+            </div>
+            <div class="card feature-card">
+                <h3>📜 Certification</h3>
+                <p>Earn recognized certificates upon course completion to boost your resume.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer id="contact" class="site-footer">
+    <div class="container">
+        <h2>Ujwal LMS</h2>
+        <p class="footer-tagline">Empowering students to achieve their tech dreams.</p>
+        <p class="footer-copyright">&copy; 2026 Ujwal Learning Management System. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+    // Moved inside an IIFE or standard function to avoid polluting the global namespace, 
+    // though DOMContentLoaded is perfectly fine here.
+    document.addEventListener("DOMContentLoaded", () => {
+        const isLoggedIn = localStorage.getItem("loggedIn") === "true";
+        
+        if (isLoggedIn) {
+            document.getElementById("nav-login").style.display = "none";
+            document.getElementById("nav-register").style.display = "none";
+            document.getElementById("nav-dashboard").style.display = "inline-block";
+            document.getElementById("nav-logout").style.display = "inline-block";
+        }
+    });
+</script>
+
+</body>
+</html>

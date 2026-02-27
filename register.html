@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Ujwal LMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Ujwal LMS Logo" style="height: 50px;">
+        </a>
+        <a href="index.html" class="btn-outline">Back to Home</a>
+    </div>
+</header>
+
+<main class="center-page">
+    <div class="form-box">
+        <h2 style="margin-bottom: 10px;">Create an Account</h2>
+        <p style="color: var(--text-muted); font-size: 14px;">Join Ujwal LMS to start learning.</p>
+        
+        <form id="register-form">
+            <input type="text" id="reg-name" placeholder="Full Name" required>
+            <input type="email" id="reg-email" placeholder="Email Address" required>
+            <input type="password" id="reg-password" placeholder="Create Password" required>
+            
+            <button type="submit" class="btn-primary" style="margin-top: 10px;">Register</button>
+        </form>
+        
+        <p style="margin-top: 20px; font-size: 14px;">
+            Already have an account? <a href="login.html" style="color: var(--primary-color); text-decoration: none;">Login here</a>.
+        </p>
+    </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

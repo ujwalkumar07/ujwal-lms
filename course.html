@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Library - Ujwal LMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Ujwal LMS Logo" style="height: 50px;">
+        </a>
+        <nav aria-label="Main Navigation">
+            <ul class="nav-links" id="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="course.html" style="color: var(--primary-color);">Courses</a></li>
+            </ul>
+        </nav>
+        <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+</header>
+
+<main class="container" style="margin-top: 120px; margin-bottom: 60px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+        <h2>Your Course Library</h2>
+        <p style="color: var(--text-muted);">Watch the lessons below and mark them complete to track your progress.</p>
+    </div>
+
+    <div class="card-container">
+        
+        <div class="card" style="width: 350px;">
+            <h3>Python Programming</h3>
+            <p style="margin-bottom: 15px; font-size: 14px;">Learn Python fundamentals for beginners.</p>
+            <iframe width="100%" height="200"
+                src="https://www.youtube.com/embed/rfscVS0vtbw"
+                frameborder="0"
+                allowfullscreen
+                style="border-radius: 8px; margin-bottom: 15px;">
+            </iframe>
+            <button onclick="completeCourse('Python Programming')" class="btn-primary" style="width: 100%;">Mark Course Complete</button>
+        </div>
+
+        <div class="card" style="width: 350px;">
+            <h3>Web Development</h3>
+            <p style="margin-bottom: 15px; font-size: 14px;">Build modern websites with HTML, CSS, and JS.</p>
+            <iframe width="100%" height="200"
+                src="https://www.youtube.com/embed/mU6anWqZJcc"
+                frameborder="0"
+                allowfullscreen
+                style="border-radius: 8px; margin-bottom: 15px;">
+            </iframe>
+            <button onclick="completeCourse('Web Development')" class="btn-primary" style="width: 100%;">Mark Course Complete</button>
+        </div>
+
+        <div class="card" style="width: 350px;">
+            <h3>Data Science</h3>
+            <p style="margin-bottom: 15px; font-size: 14px;">Master data analysis and machine learning basics.</p>
+            <iframe width="100%" height="200"
+                src="https://www.youtube.com/embed/ua-CiDNNj30"
+                frameborder="0"
+                allowfullscreen
+                style="border-radius: 8px; margin-bottom: 15px;">
+            </iframe>
+            <button onclick="completeCourse('Data Science')" class="btn-primary" style="width: 100%;">Mark Course Complete</button>
+        </div>
+
+    </div>
+</main>
+
+<script src="script.js"></script>
+<script>
+    // Make sure user is logged in to view courses
+    document.addEventListener("DOMContentLoaded", () => {
+        if (localStorage.getItem("loggedIn") !== "true") {
+            alert("Please log in to view course materials.");
+            window.location.href = "login.html";
+        }
+    });
+
+    // Updated completion logic to support our multi-user system
+    function completeCourse(courseName) {
+        const userEmail = localStorage.getItem("currentUserEmail");
+        
+        // 1. Check if the user is actually enrolled in this course first
+        const allCourses = JSON.parse(localStorage.getItem("userCourses")) || {};
+        const myCourses = allCourses[userEmail] || [];
+        
+        if (!myCourses.includes(courseName)) {
+            alert(`Please enroll in ${courseName} from the home page first!`);
+            window.location.href = "index.html#courses";
+            return;
+        }
+
+        // 2. Fetch the progress data for all users
+        let allProgressData = JSON.parse(localStorage.getItem("progressData")) || {};
+        
+        // Ensure the current user has a progress object
+        if (!allProgressData[userEmail]) {
+            allProgressData[userEmail] = {};
+        }
+
+        // 3. Set this specific course to 100% for this specific user
+        allProgressData[userEmail][courseName] = 100;
+        
+        // 4. Save it back to LocalStorage
+        localStorage.setItem("progressData", JSON.stringify(allProgressData));
+        
+        alert(`🎉 Congratulations! You have fully completed the ${courseName} course! Check your Dashboard.`);
+    }
+</script>
+
+</body>
+</html>
