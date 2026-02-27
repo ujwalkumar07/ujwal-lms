@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ujwal LMS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="index.html" class="logo">
+            <img src="logo.jpeg" alt="Ujwal LMS Logo" style="height: 50px;">
+        </a>
+        <button onclick="logout()" class="btn-outline">Logout</button>
+    </div>
+</header>
+
+<main class="dashboard-container">
+    <div class="dashboard-card">
+        <h2 id="welcomeText">Welcome!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Track your learning progress below.</p>
+        
+        <h3>Your Enrolled Courses</h3>
+        
+        <div id="courseList" style="margin-top: 20px;"></div>
+    </div>
+</main>
+
+<script src="script.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Authentication Check
+    if (localStorage.getItem("loggedIn") !== "true") {
+        window.location.href = "login.html";
+        return; // Stop execution
+    }
+
+    // 2. Fetch User Info (Using the keys from our previous refactor)
+    const userName = localStorage.getItem("currentUserName") || "Student";
+    const userEmail = localStorage.getItem("currentUserEmail");
+    
+    document.getElementById("welcomeText").innerText = `Hello, ${userName}!`;
+
+    // 3. Fetch User-Specific Data
+    const allCourses = JSON.parse(localStorage.getItem("userCourses")) || {};
+    const myCourses = allCourses[userEmail] || [];
+    
+    // We also need to scope progress data to the specific user's email
+    let allProgressData = JSON.parse(localStorage.getItem("progressData")) || {};
+    if (!allProgressData[userEmail]) {
+        allProgressData[userEmail] = {};
+    }
+    let myProgress = allProgressData[userEmail];
+
+    const container = document.getElementById("courseList");
+
+    // 4. Render Courses
+    if (myCourses.length === 0) {
+        container.innerHTML = `
+            <p style="margin-bottom: 15px;">You haven't enrolled in any courses yet.</p>
+            <a href="index.html#courses" class="btn-primary">Browse Courses</a>
+        `;
+        return;
+    }
+
+    myCourses.forEach(course => {
+        // Initialize progress to 0 if they just enrolled
+        if (myProgress[course] === undefined) {
+            myProgress[course] = 0;
+        }
+
+        // Create a safe ID string for DOM elements (removes spaces)
+        const safeCourseId = course.replace(/\s+/g, '-');
+
+        const courseDiv = document.createElement("div");
+        courseDiv.style.marginBottom = "20px";
+        courseDiv.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <p><strong>${course}</strong></p>
+                <p id="progress-text-${safeCourseId}" style="font-size: 14px; color: var(--text-muted);">${myProgress[course]}%</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill-${safeCourseId}" style="width:${myProgress[course]}%"></div>
+            </div>
+            <button onclick="increaseProgress('${course}', '${safeCourseId}')" class="btn-primary" style="font-size: 14px; padding: 6px 12px; margin-top: 5px;">Mark Lesson Complete</button>
+            <hr style="margin-top: 15px; border: 0; border-top: 1px solid #eee;">
+        `;
+
+        container.appendChild(courseDiv);
+    });
+
+    // Save initialized progress back to storage
+    allProgressData[userEmail] = myProgress;
+    localStorage.setItem("progressData", JSON.stringify(allProgressData));
+});
+
+// --- Dynamic Progress Update ---
+window.increaseProgress = function(courseName, safeCourseId) {
+    const userEmail = localStorage.getItem("currentUserEmail");
+    let allProgressData = JSON.parse(localStorage.getItem("progressData")) || {};
+    
+    let currentProgress = allProgressData[userEmail][courseName] || 0;
+    
+    // Don't do anything if they are already at 100%
+    if (currentProgress >= 100) return;
+
+    // Increase progress
+    currentProgress += 20;
+    if (currentProgress > 100) {
+        currentProgress = 100;
+    }
+
+    // Save to storage
+    allProgressData[userEmail][courseName] = currentProgress;
+    localStorage.setItem("progressData", JSON.stringify(allProgressData));
+
+    // Update the UI dynamically WITHOUT reloading the page
+    const fillElement = document.getElementById(`progress-fill-${safeCourseId}`);
+    const textElement = document.getElementById(`progress-text-${safeCourseId}`);
+
+    if (fillElement) fillElement.style.width = `${currentProgress}%`;
+    if (textElement) textElement.innerText = `${currentProgress}%`;
+
+    // Optional celebration alert
+    if (currentProgress === 100) {
+        setTimeout(() => alert(`Congratulations! You have completed the ${courseName} course! 🎉`), 300);
+    }
+}
+</script>
+
+</body>
+</html>
